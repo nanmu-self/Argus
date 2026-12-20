@@ -7,6 +7,7 @@
     "motion": "애니메이션",
     "data": "데이터 및 기록",
     "ai": "AI 액세스",
+    "syna": "Syna 디스플레이",
     "rules": "규칙",
     "update": "업데이트",
     "transfer": "가져오기 및 내보내기"
@@ -810,5 +811,32 @@
     "revealAndQuit": "파일 위치 열고 종료",
     "quitOnly": "Argus만 종료",
     "failed": "정리하지 못했습니다: {error}"
+  },
+  "syna": {
+    "title": "Syna 디스플레이에 데이터 제공",
+    "desc": "로컬 네트워크의 Syna 디스플레이(ESP32) 검색 요청에 응답하여 이 PC의 CPU, 메모리, GPU, 디스크, 네트워크 속도와 온도를 표시합니다.",
+    "note": "처음 켜면 Windows 방화벽이 개인 네트워크 액세스를 허용할지 물을 수 있습니다. 허용을 선택하세요.",
+    "error": "설정을 저장하지 못했습니다: {error}",
+    "state": {
+      "on": "수신 중",
+      "off": "꺼짐",
+      "failed": "시작 실패",
+      "checking": "확인 중"
+    },
+    "status": {
+      "title": "수신 상태",
+      "off": "꺼져 있습니다. 디스플레이에서 이 PC를 찾을 수 없습니다.",
+      "waiting": "디스플레이 연결을 기다리는 중입니다.",
+      "last": "마지막 요청: {device}, {time}",
+      "unknownDevice": "디스플레이",
+      "failed": "UDP 포트 8766을 수신할 수 없습니다(오류 {code}). 다른 Reporter가 포트를 사용 중인지 확인하세요."
+    },
+    "token": {
+      "title": "페어링 토큰",
+      "desc": "디스플레이 설정 페이지의 'Reporter 토큰'에 이 토큰을 입력하면 해당 해시를 가진 Reporter만 허용합니다. 비워 두면 처음 발견된 Reporter를 신뢰합니다.",
+      "copy": "토큰 복사",
+      "what": "페어링 토큰",
+      "empty": "켜면 생성됩니다"
+    }
   }
 }

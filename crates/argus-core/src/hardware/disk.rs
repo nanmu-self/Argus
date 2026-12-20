@@ -239,6 +239,41 @@ pub struct DiskStats {
     pub performance_volumes: Option<Vec<String>>,
 }
 
+/// Used space of the Windows system drive, 0–100; None when the volume
+/// cannot be queried.
+pub fn system_drive_used_percent() -> Option<f32> {
+    #[cfg(windows)]
+    {
+        use windows::Win32::Storage::FileSystem::GetDiskFreeSpaceExW;
+        use windows::core::PCWSTR;
+        let root = std::env::var_os("SystemDrive")
+            .map(|drive| format!("{}\\", drive.to_string_lossy()))
+            .unwrap_or_else(|| "C:\\".to_owned());
+        let wide: Vec<u16> = root.encode_utf16().chain(Some(0)).collect();
+        let mut available = 0u64;
+        let mut total = 0u64;
+        if unsafe {
+            GetDiskFreeSpaceExW(
+                PCWSTR(wide.as_ptr()),
+                Some(&mut available),
+                Some(&mut total),
+                None,
+            )
+        }
+        .is_ok()
+            && total > 0
+        {
+            let used = total.saturating_sub(available);
+            return Some((used as f64 / total as f64 * 100.0) as f32);
+        }
+        None
+    }
+    #[cfg(not(windows))]
+    {
+        None
+    }
+}
+
 #[cfg(windows)]
 struct Disk {
     handle: Option<DeviceHandle>,

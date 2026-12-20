@@ -7,6 +7,7 @@
     "motion": "動畫",
     "data": "資料與歷程",
     "ai": "AI 存取",
+    "syna": "Syna 桌顯",
     "rules": "規則",
     "update": "更新",
     "transfer": "匯入與匯出"
@@ -810,5 +811,32 @@
     "revealAndQuit": "開啟程式位置並結束",
     "quitOnly": "僅結束 Argus",
     "failed": "未能完成清理：{error}"
+  },
+  "syna": {
+    "title": "向 Syna 桌面屏提供資料",
+    "desc": "在區域網路內回應 Syna 桌面屏（ESP32）的探索請求，即時顯示本機 CPU、記憶體、顯示卡、磁碟、網路速度與溫度。",
+    "note": "首次開啟時 Windows 防火牆可能詢問是否允許私人網路存取，請選擇允許。",
+    "error": "無法儲存設定：{error}",
+    "state": {
+      "on": "正在監聽",
+      "off": "已關閉",
+      "failed": "開啟失敗",
+      "checking": "正在檢查"
+    },
+    "status": {
+      "title": "監聽狀態",
+      "off": "未開啟，桌面屏無法發現本機。",
+      "waiting": "正在等待桌面屏連線。",
+      "last": "上次請求：{device}，{time}",
+      "unknownDevice": "桌面屏",
+      "failed": "無法監聽 UDP 連接埠 8766（錯誤 {code}），請確認連接埠未被其他 Reporter 佔用。"
+    },
+    "token": {
+      "title": "配對權杖",
+      "desc": "在桌面屏的設定頁「Reporter 權杖」中填入此權杖，桌面屏只接受持有對應雜湊的 Reporter；留空則自動信任首個發現的 Reporter。",
+      "copy": "複製權杖",
+      "what": "配對權杖",
+      "empty": "開啟後產生"
+    }
   }
 }

@@ -7,6 +7,7 @@
     "motion": "Animaciones",
     "data": "Datos e historial",
     "ai": "Acceso de IA",
+    "syna": "Pantalla Syna",
     "rules": "Reglas",
     "update": "Actualizaciones",
     "transfer": "Importación y exportación"
@@ -842,5 +843,32 @@
     "revealAndQuit": "Mostrar archivo y salir",
     "quitOnly": "Salir de Argus",
     "failed": "No se pudo completar la limpieza: {error}"
+  },
+  "syna": {
+    "title": "Enviar datos a las pantallas Syna",
+    "desc": "Responde a las solicitudes de descubrimiento de las pantallas Syna (ESP32) en la red local y muestra la CPU, memoria, GPU, disco, velocidad de red y temperaturas de este equipo.",
+    "note": "La primera vez que se activa, el Firewall de Windows puede preguntar si se permite el acceso en redes privadas; elija Permitir.",
+    "error": "No se pudo guardar la configuración: {error}",
+    "state": {
+      "on": "Escuchando",
+      "off": "Desactivado",
+      "failed": "Error",
+      "checking": "Comprobando"
+    },
+    "status": {
+      "title": "Estado de escucha",
+      "off": "Desactivado. Las pantallas no pueden encontrar este equipo.",
+      "waiting": "Esperando a que se conecte una pantalla.",
+      "last": "Última solicitud: {device}, {time}",
+      "unknownDevice": "Pantalla",
+      "failed": "No se pudo escuchar en el puerto UDP 8766 (error {code}). Compruebe que otro Reporter no esté usando el puerto."
+    },
+    "token": {
+      "title": "Token de emparejamiento",
+      "desc": "Introduzca este token en el campo «Token de Reporter» de la pantalla para aceptar solo este Reporter; déjelo vacío para confiar en el primer Reporter encontrado.",
+      "copy": "Copiar token",
+      "what": "Token de emparejamiento",
+      "empty": "Se genera al activarlo"
+    }
   }
 }

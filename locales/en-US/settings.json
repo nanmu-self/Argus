@@ -7,6 +7,7 @@
     "motion": "Animations",
     "data": "Data and history",
     "ai": "AI access",
+    "syna": "Syna display",
     "rules": "Rules",
     "update": "Updates",
     "transfer": "Import and export"
@@ -834,5 +835,32 @@
     "revealAndQuit": "Show file & quit",
     "quitOnly": "Quit Argus",
     "failed": "Cleanup failed: {error}"
+  },
+  "syna": {
+    "title": "Feed Syna desktop displays",
+    "desc": "Answers discovery requests from Syna desktop displays (ESP32) on the local network, showing this computer's CPU, memory, GPU, disk, network speed and temperatures.",
+    "note": "The first time it is turned on, Windows Firewall may ask whether to allow access on private networks; choose Allow.",
+    "error": "Could not save the setting: {error}",
+    "state": {
+      "on": "Listening",
+      "off": "Off",
+      "failed": "Failed",
+      "checking": "Checking"
+    },
+    "status": {
+      "title": "Listener status",
+      "off": "Off. Displays cannot find this computer.",
+      "waiting": "Waiting for a display to connect.",
+      "last": "Last request: {device}, {time}",
+      "unknownDevice": "Display",
+      "failed": "Could not listen on UDP port 8766 (error {code}). Make sure another Reporter is not using the port."
+    },
+    "token": {
+      "title": "Pairing token",
+      "desc": "Enter this token in the display's Reporter token field so it only accepts this Reporter; leave it empty to trust the first Reporter found.",
+      "copy": "Copy token",
+      "what": "Pairing token",
+      "empty": "Generated when enabled"
+    }
   }
 }

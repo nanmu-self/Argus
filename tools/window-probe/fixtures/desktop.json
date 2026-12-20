@@ -11464,6 +11464,14 @@
     ],
     "last": null
   },
+  "synaStatus": {
+    "listening": false,
+    "failure": null,
+    "lastPeer": null,
+    "lastBoard": null,
+    "lastSeenMs": null,
+    "requests": 0
+  },
   "historyChannels": [
     {
       "key": "cpu",

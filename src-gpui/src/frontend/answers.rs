@@ -23,6 +23,9 @@ pub(in crate::frontend) enum Answer {
     /// AI access: whether the pipe is open, what clients start, the last
     /// question answered.
     AiAccess,
+    /// Syna desktop display reporter: whether UDP 8766 is listening and the
+    /// last display that asked.
+    SynaStatus,
     /// The process watch: its state, runs and points.
     ProcessWatch,
     Services,
@@ -61,7 +64,7 @@ pub(in crate::frontend) enum Answer {
 }
 
 /// The answers without a parameter, each with its name.
-const NAMED: [(Answer, &str); 27] = [
+const NAMED: [(Answer, &str); 28] = [
     (Answer::Inspector, "inspector"),
     (Answer::Settings, "settings"),
     (Answer::Info, "info"),
@@ -70,6 +73,7 @@ const NAMED: [(Answer, &str); 27] = [
     (Answer::Taskmgr, "taskmgr"),
     (Answer::Administrator, "administrator"),
     (Answer::AiAccess, "aiAccess"),
+    (Answer::SynaStatus, "synaStatus"),
     (Answer::ProcessWatch, "processWatch"),
     (Answer::Services, "services"),
     (Answer::Startup, "startup"),

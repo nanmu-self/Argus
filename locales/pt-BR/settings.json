@@ -7,6 +7,7 @@
     "motion": "Animações",
     "data": "Dados e histórico",
     "ai": "Acesso de IA",
+    "syna": "Tela Syna",
     "rules": "Regras",
     "update": "Atualizações",
     "transfer": "Importação e exportação"
@@ -842,5 +843,32 @@
     "revealAndQuit": "Mostrar arquivo e sair",
     "quitOnly": "Sair do Argus",
     "failed": "Falha na limpeza: {error}"
+  },
+  "syna": {
+    "title": "Fornecer dados para telas Syna",
+    "desc": "Responde às solicitações de descoberta das telas Syna (ESP32) na rede local, exibindo CPU, memória, GPU, disco, velocidade de rede e temperaturas deste computador.",
+    "note": "Na primeira vez que for ativado, o Firewall do Windows pode perguntar se permite o acesso em redes privadas; escolha Permitir.",
+    "error": "Não foi possível salvar a configuração: {error}",
+    "state": {
+      "on": "Escutando",
+      "off": "Desativado",
+      "failed": "Falhou",
+      "checking": "Verificando"
+    },
+    "status": {
+      "title": "Status da escuta",
+      "off": "Desativado. As telas não conseguem encontrar este computador.",
+      "waiting": "Aguardando uma tela se conectar.",
+      "last": "Última solicitação: {device}, {time}",
+      "unknownDevice": "Tela",
+      "failed": "Não foi possível escutar na porta UDP 8766 (erro {code}). Verifique se outro Reporter não está usando a porta."
+    },
+    "token": {
+      "title": "Token de pareamento",
+      "desc": "Digite este token no campo \"Token do Reporter\" da tela para aceitar apenas este Reporter; deixe vazio para confiar no primeiro Reporter encontrado.",
+      "copy": "Copiar token",
+      "what": "Token de pareamento",
+      "empty": "Gerado ao ativar"
+    }
   }
 }

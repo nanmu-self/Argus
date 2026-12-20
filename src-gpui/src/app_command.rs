@@ -663,6 +663,10 @@ pub enum AppCommand {
         enabled: bool,
     },
     AiAccessStatus,
+    SetSynaReport {
+        enabled: bool,
+    },
+    SynaStatus,
     SetTray(TrayPatch),
     SetDesktopMonitor(DesktopMonitorPatch),
     SetTaskbarMonitor(TaskbarMonitorPatch),
@@ -923,6 +927,7 @@ pub enum AppReply {
     PrivilegedServiceStatus(ServiceStatus),
     AdministratorStatus(argus_service::admin::Status),
     AiAccessStatus(argus_app::automation::AccessStatus),
+    SynaStatus(argus_app::syna::Status),
     RuleStats(HashMap<String, RuleStats>),
     HistoryRange(Option<(i64, i64)>),
     Series(history::HistorySeries),
@@ -973,6 +978,9 @@ impl AppReply {
             }
             Self::AiAccessStatus(v) => {
                 serde_json::to_value(v).expect("serializable AI access status")
+            }
+            Self::SynaStatus(v) => {
+                serde_json::to_value(v).expect("serializable Syna reporter status")
             }
             Self::RuleStats(v) => serde_json::to_value(v).expect("serializable rule stats"),
             Self::HistoryRange(v) => serde_json::to_value(v).expect("serializable history range"),
@@ -1054,6 +1062,7 @@ impl AppReply {
             | "note_version_seen"
             | "set_close_to_tray"
             | "set_ai_access"
+            | "set_syna_report"
             | "set_tray"
             | "set_desktop_monitor"
             | "set_taskbar_monitor"
@@ -1082,6 +1091,9 @@ impl AppReply {
                 .map_err(|_| decode_err()),
             "ai_access_status" => serde_json::from_value(value)
                 .map(Self::AiAccessStatus)
+                .map_err(|_| decode_err()),
+            "syna_status" => serde_json::from_value(value)
+                .map(Self::SynaStatus)
                 .map_err(|_| decode_err()),
             "task_manager_status" | "manage_task_manager" => serde_json::from_value(value)
                 .map(Self::TaskManagerStatus)
@@ -1186,6 +1198,8 @@ impl AppCommand {
             Self::SetCloseToTray { .. } => "set_close_to_tray",
             Self::SetAiAccess { .. } => "set_ai_access",
             Self::AiAccessStatus => "ai_access_status",
+            Self::SetSynaReport { .. } => "set_syna_report",
+            Self::SynaStatus => "syna_status",
             Self::SetTray(_) => "set_tray",
             Self::SetDesktopMonitor(_) => "set_desktop_monitor",
             Self::SetTaskbarMonitor(_) => "set_taskbar_monitor",
@@ -1452,6 +1466,7 @@ impl AppCommand {
                 | Self::TaskManagerStatus
                 | Self::PrivilegedServiceStatus
                 | Self::AiAccessStatus
+                | Self::SynaStatus
                 | Self::UpdateStatus
                 | Self::RuleStats
         )
@@ -1608,6 +1623,7 @@ impl AppCommand {
             | Self::SetUpdateNotify { enabled }
             | Self::SetCloseToTray { enabled }
             | Self::SetAiAccess { enabled }
+            | Self::SetSynaReport { enabled }
             | Self::SetHotkeyEnabled { enabled }
             | Self::SetAutostart { enabled }
             | Self::SetHistoryEnabled { enabled } => json!({ "enabled": enabled }),

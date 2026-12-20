@@ -42,6 +42,12 @@ pub fn keep_local(target: &mut Settings, local: &Settings) {
     target.kernel_sensors = local.kernel_sensors;
     target.sensor_setup_pending = local.sensor_setup_pending;
     target.ai_access = local.ai_access;
+    target.syna_report = local.syna_report;
+    target.syna_reporter_id.clone_from(&local.syna_reporter_id);
+    target
+        .syna_pairing_token
+        .clone_from(&local.syna_pairing_token);
+    target.syna_identity_migrated = local.syna_identity_migrated;
     target.desktop_monitor.position = local.desktop_monitor.position;
 }
 
@@ -370,6 +376,10 @@ mod tests {
             kernel_sensors: true,
             sensor_setup_pending: true,
             ai_access: true,
+            syna_report: true,
+            syna_reporter_id: "reporter-local".into(),
+            syna_pairing_token: "token-local".into(),
+            syna_identity_migrated: true,
             ..Settings::default()
         };
         settings.desktop_monitor.position = Some([-1440, 64]);
@@ -407,6 +417,10 @@ mod tests {
             "kernelSensors",
             "sensorSetupPending",
             "aiAccess",
+            "synaReport",
+            "synaReporterId",
+            "synaPairingToken",
+            "synaIdentityMigrated",
             "desktopMonitor",
             "language",
             "trayVisible",
@@ -487,6 +501,10 @@ mod tests {
         assert_eq!(merged.kernel_sensors, local.kernel_sensors);
         assert_eq!(merged.sensor_setup_pending, local.sensor_setup_pending);
         assert_eq!(merged.ai_access, local.ai_access);
+        assert_eq!(merged.syna_report, local.syna_report);
+        assert_eq!(merged.syna_reporter_id, local.syna_reporter_id);
+        assert_eq!(merged.syna_pairing_token, local.syna_pairing_token);
+        assert_eq!(merged.syna_identity_migrated, local.syna_identity_migrated);
         assert_eq!(
             merged.desktop_monitor.position,
             local.desktop_monitor.position

@@ -14,4 +14,5 @@ pub mod reveal;
 pub mod sampler;
 pub mod settings;
 mod staging;
+pub mod syna;
 pub mod tasks;

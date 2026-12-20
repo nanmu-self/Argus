@@ -30,6 +30,7 @@
   - [动画](guide/settings/animation.md)：窗口过渡、界面与曲线动画，以及硬件加速和渲染 GPU
   - [数据与历史](guide/settings/data.md)：刷新间隔、单位，以及历史记录的内容、上限与保存位置
   - [AI 访问](guide/settings/ai-access.md)：AI 客户端经 MCP 只读查询、客户端配置、可查询与不提供的数据
+  - [Syna 桌显](guide/settings/syna-display.md)：向局域网内的 Syna 桌面屏提供本机读数、配对令牌与 UDP 端口
   - [规则](guide/settings/rules.md)：程序启动时自动设置优先级或效率模式
   - [更新](guide/settings/updates.md)：检查与安装更新、新版本的提示、Star 提醒与旧版升级
 - [常见报错](guide/troubleshooting.md)：目录权限、特权服务与管理员运行的报错及处理方法

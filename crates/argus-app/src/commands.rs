@@ -956,6 +956,20 @@ pub fn set_ai_access(
     Ok(())
 }
 
+/// Saves whether the Syna desktop display reporter answers discovery
+/// requests; `apply` starts or stops the UDP listener.
+pub fn set_syna_report(
+    store: &SettingsStore,
+    value: bool,
+    apply: impl FnOnce(bool),
+) -> Result<(), String> {
+    store
+        .update(|s| s.syna_report = value)
+        .map_err(|e| os_message::io_error(&e))?;
+    apply(value);
+    Ok(())
+}
+
 /// Saves the tray's settings `patch` gives; the icon follows at once.
 pub fn set_tray(
     store: &SettingsStore,

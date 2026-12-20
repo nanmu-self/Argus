@@ -185,6 +185,74 @@ pub fn ai_access_status(app: &Host) -> argus_app::automation::AccessStatus {
     crate::automation::status(app)
 }
 
+/// Updates the Syna desktop display reporter and starts or stops the UDP
+/// listener. See [`app_commands::set_syna_report`].
+pub fn set_syna_report(app: &Host, value: bool) -> Result<SettingsView, String> {
+    if value {
+        ensure_syna_identity(app)?;
+    }
+    app_commands::set_syna_report(app.settings(), value, |on| crate::syna::apply(app, on))?;
+    Ok(settings_view(app))
+}
+
+pub fn syna_status() -> argus_app::syna::Status {
+    crate::syna::status()
+}
+
+/// Starts the reporter at launch, creating its identity once if missing.
+pub fn start_syna(app: &Host) {
+    if let Err(error) = ensure_syna_identity(app) {
+        log::warn!("Syna reporter: identity could not be saved: {error}");
+    }
+    crate::syna::apply(app, true);
+}
+
+fn ensure_syna_identity(app: &Host) -> Result<(), String> {
+    let settings = app.settings().get();
+    if settings.syna_identity_migrated
+        && !settings.syna_reporter_id.is_empty()
+        && !settings.syna_pairing_token.is_empty()
+    {
+        return Ok(());
+    }
+    let mut identity = if settings.syna_identity_migrated {
+        argus_app::syna::Identity {
+            reporter_id: settings.syna_reporter_id,
+            computer_name: String::new(),
+            pairing_token: settings.syna_pairing_token,
+        }
+    } else {
+        // A display paired with the old Python Reporter keeps its selection:
+        // adopt the old reporter id. A token already saved by Argus wins,
+        // because it is the one copied to the display; a fresh installation
+        // adopts the old token as well.
+        argus_app::syna::legacy_identity()
+            .map(|legacy| argus_app::syna::Identity {
+                reporter_id: legacy.reporter_id,
+                computer_name: legacy.computer_name,
+                pairing_token: if settings.syna_pairing_token.is_empty() {
+                    legacy.pairing_token
+                } else {
+                    settings.syna_pairing_token.clone()
+                },
+            })
+            .unwrap_or_else(|| argus_app::syna::Identity {
+                reporter_id: settings.syna_reporter_id,
+                computer_name: String::new(),
+                pairing_token: settings.syna_pairing_token,
+            })
+    };
+    identity.complete();
+    app.settings()
+        .update(|current| {
+            current.syna_reporter_id = identity.reporter_id.clone();
+            current.syna_pairing_token = identity.pairing_token.clone();
+            current.syna_identity_migrated = true;
+        })
+        .map(|_| ())
+        .map_err(|error| argus_core::os_message::io_error(&error))
+}
+
 /// See [`app_commands::set_tray`].
 pub fn set_tray(app: &Host, patch: TrayPatch) -> Result<SettingsView, String> {
     app_commands::set_tray(app.settings(), &HostShellPort(Some(app)), patch)?;

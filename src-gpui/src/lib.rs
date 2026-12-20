@@ -33,6 +33,7 @@ mod settings;
 mod shell;
 mod startup_timeline;
 mod subclass;
+mod syna;
 #[cfg(target_os = "windows")]
 mod system_fonts;
 mod task_manager_start;
@@ -434,6 +435,9 @@ pub fn run() -> anyhow::Result<()> {
     if saved.ai_access {
         automation::apply(&host, true);
     }
+    if saved.syna_report {
+        commands::start_syna(&host);
+    }
     if task_manager_start && !options.test {
         let host = host.clone();
         std::thread::spawn(move || {
@@ -517,6 +521,7 @@ pub fn shutdown_all(host: &native_runtime::HostServices) {
     memory_report::finish();
     graphics_startup::finish();
     automation::shutdown();
+    syna::shutdown();
     flush_settings(host);
     host.app().sampler.shutdown();
     shell::shutdown(host);

@@ -7,6 +7,7 @@
     "motion": "Animationen",
     "data": "Daten und Verlauf",
     "ai": "KI-Zugriff",
+    "syna": "Syna-Anzeige",
     "rules": "Regeln",
     "update": "Updates",
     "transfer": "Import und Export"
@@ -834,5 +835,32 @@
     "revealAndQuit": "Datei anzeigen & beenden",
     "quitOnly": "Argus beenden",
     "failed": "Bereinigung fehlgeschlagen: {error}"
+  },
+  "syna": {
+    "title": "Syna-Anzeigen mit Daten versorgen",
+    "desc": "Beantwortet Suchanfragen von Syna-Anzeigen (ESP32) im lokalen Netzwerk und zeigt CPU, Arbeitsspeicher, GPU, Datenträger, Netzwerkgeschwindigkeit und Temperaturen dieses Computers.",
+    "note": "Beim ersten Einschalten fragt die Windows-Firewall möglicherweise nach dem Zugriff in privaten Netzwerken; wählen Sie Zulassen.",
+    "error": "Einstellung konnte nicht gespeichert werden: {error}",
+    "state": {
+      "on": "Empfangsbereit",
+      "off": "Aus",
+      "failed": "Fehlgeschlagen",
+      "checking": "Wird geprüft"
+    },
+    "status": {
+      "title": "Empfangsstatus",
+      "off": "Aus. Anzeigen können diesen Computer nicht finden.",
+      "waiting": "Warten auf eine Anzeige.",
+      "last": "Letzte Anfrage: {device}, {time}",
+      "unknownDevice": "Anzeige",
+      "failed": "UDP-Port 8766 konnte nicht abgehört werden (Fehler {code}). Prüfen Sie, ob ein anderer Reporter den Port verwendet."
+    },
+    "token": {
+      "title": "Kopplungstoken",
+      "desc": "Geben Sie dieses Token im Feld „Reporter-Token“ der Anzeige ein, damit nur dieser Reporter akzeptiert wird; bleibt es leer, wird dem ersten gefundenen Reporter vertraut.",
+      "copy": "Token kopieren",
+      "what": "Kopplungstoken",
+      "empty": "Wird beim Einschalten erzeugt"
+    }
   }
 }

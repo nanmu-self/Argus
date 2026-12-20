@@ -7,6 +7,7 @@
     "motion": "Animasyonlar",
     "data": "Veriler ve geçmiş",
     "ai": "Yapay zekâ erişimi",
+    "syna": "Syna ekranı",
     "rules": "Kurallar",
     "update": "Güncellemeler",
     "transfer": "İçe ve dışa aktarma"
@@ -834,5 +835,32 @@
     "revealAndQuit": "Dosyayı göster ve çık",
     "quitOnly": "Argus'tan çık",
     "failed": "Temizleme başarısız oldu: {error}"
+  },
+  "syna": {
+    "title": "Syna ekranlarına veri gönder",
+    "desc": "Yerel ağdaki Syna ekranlarının (ESP32) keşif isteklerini yanıtlar ve bu bilgisayarın CPU, bellek, GPU, disk, ağ hızı ve sıcaklıklarını gösterir.",
+    "note": "İlk açıldığında Windows Güvenlik Duvarı özel ağlarda erişime izin verilip verilmeyeceğini sorabilir; İzin ver'i seçin.",
+    "error": "Ayar kaydedilemedi: {error}",
+    "state": {
+      "on": "Dinliyor",
+      "off": "Kapalı",
+      "failed": "Başarısız",
+      "checking": "Denetleniyor"
+    },
+    "status": {
+      "title": "Dinleme durumu",
+      "off": "Kapalı. Ekranlar bu bilgisayarı bulamaz.",
+      "waiting": "Bir ekranın bağlanması bekleniyor.",
+      "last": "Son istek: {device}, {time}",
+      "unknownDevice": "Ekran",
+      "failed": "UDP 8766 bağlantı noktası dinlenemedi (hata {code}). Başka bir Reporter'ın bu bağlantı noktasını kullanmadığından emin olun."
+    },
+    "token": {
+      "title": "Eşleştirme belirteci",
+      "desc": "Yalnızca bu Reporter'ın kabul edilmesi için bu belirteci ekranın Reporter belirteci alanına girin; boş bırakırsanız bulunan ilk Reporter'a güvenilir.",
+      "copy": "Belirteci kopyala",
+      "what": "Eşleştirme belirteci",
+      "empty": "Etkinleştirildiğinde oluşturulur"
+    }
   }
 }

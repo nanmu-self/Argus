@@ -39,7 +39,7 @@ pub use battery::{BatteryInfo, BatteryStats};
 #[cfg(windows)]
 pub use cpu::cpu_info;
 pub use cpu::{CpuInfo, CpuThread};
-pub use disk::{DiskInfo, DiskStats};
+pub use disk::{DiskInfo, DiskStats, system_drive_used_percent};
 pub use gpu::{DirectXInfo, GpuInfo, GpuStats, GpuUtilSource};
 pub use gpu_details::{GpuDetails, GpuPolicy, GpuSlowdown};
 pub use kernel_sensors::{

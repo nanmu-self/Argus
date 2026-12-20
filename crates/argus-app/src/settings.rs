@@ -283,6 +283,15 @@ pub struct Settings {
     /// Answer AI clients' read-only questions (`argus --mcp`) over the
     /// user's local pipe; off, the pipe does not exist.
     pub ai_access: bool,
+    /// Answer Syna desktop display discovery requests on UDP 8766.
+    pub syna_report: bool,
+    /// Stable identity of this installation as a Syna Reporter.
+    pub syna_reporter_id: String,
+    /// Token whose SHA-256 the display stores to recognize this Reporter.
+    pub syna_pairing_token: String,
+    /// The old Python Reporter's identity has been looked for once, so an
+    /// upgraded installation keeps the display's existing pairing.
+    pub syna_identity_migrated: bool,
     /// Check for updates in the background.
     pub update_check: bool,
     /// Say in a Windows notification that an update waits while the window
@@ -333,6 +342,10 @@ impl Default for Settings {
             kernel_sensors: false,
             sensor_setup_pending: false,
             ai_access: false,
+            syna_report: false,
+            syna_reporter_id: String::new(),
+            syna_pairing_token: String::new(),
+            syna_identity_migrated: false,
             update_check: true,
             update_notify: true,
             update_channel: UpdateChannel::default(),

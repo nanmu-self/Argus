@@ -7,6 +7,7 @@
     "motion": "Animations",
     "data": "Données et historique",
     "ai": "Accès IA",
+    "syna": "Écran Syna",
     "rules": "Règles",
     "update": "Mises à jour",
     "transfer": "Importation et exportation"
@@ -842,5 +843,32 @@
     "revealAndQuit": "Afficher le fichier et quitter",
     "quitOnly": "Quitter Argus",
     "failed": "Échec du nettoyage : {error}"
+  },
+  "syna": {
+    "title": "Alimenter les écrans Syna",
+    "desc": "Répond aux requêtes de découverte des écrans Syna (ESP32) sur le réseau local et affiche l'utilisation du CPU, de la mémoire, du GPU, du disque, le débit réseau et les températures de cet ordinateur.",
+    "note": "Lors de la première activation, le pare-feu Windows peut demander l'autorisation d'accès sur les réseaux privés ; choisissez Autoriser.",
+    "error": "Impossible d'enregistrer le paramètre : {error}",
+    "state": {
+      "on": "À l'écoute",
+      "off": "Désactivé",
+      "failed": "Échec",
+      "checking": "Vérification"
+    },
+    "status": {
+      "title": "État de l'écoute",
+      "off": "Désactivé. Les écrans ne peuvent pas trouver cet ordinateur.",
+      "waiting": "En attente d'un écran.",
+      "last": "Dernière requête : {device}, {time}",
+      "unknownDevice": "Écran",
+      "failed": "Impossible d'écouter le port UDP 8766 (erreur {code}). Vérifiez qu'un autre Reporter n'utilise pas ce port."
+    },
+    "token": {
+      "title": "Jeton d'appairage",
+      "desc": "Saisissez ce jeton dans le champ « Jeton Reporter » de l'écran pour n'accepter que ce Reporter ; laissez-le vide pour faire confiance au premier Reporter trouvé.",
+      "copy": "Copier le jeton",
+      "what": "Jeton d'appairage",
+      "empty": "Généré à l'activation"
+    }
   }
 }

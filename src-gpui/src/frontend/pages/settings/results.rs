@@ -94,6 +94,13 @@ impl Desktop {
                 window,
                 cx,
             ),
+            "set_syna_report" => self.request(
+                AppCommand::SynaStatus,
+                Some(Answer::SynaStatus),
+                RequestMeta::default(),
+                window,
+                cx,
+            ),
             "administrator_status" => {
                 self.overlay.busy.remove("administratorStatus");
                 self.overlay.errors.remove("administratorStatus");
@@ -398,6 +405,9 @@ impl Desktop {
                 wrapped("settings.startup.closeToTray.error"),
             ),
             "set_ai_access" => self.notify_toast(ToastKind::Error, wrapped("settings.ai.error")),
+            "set_syna_report" => {
+                self.notify_toast(ToastKind::Error, wrapped("settings.syna.error"))
+            }
             "set_background_intervals" => {
                 self.notify_toast(ToastKind::Error, wrapped("settings.data.background.error"))
             }
